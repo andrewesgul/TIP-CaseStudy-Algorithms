@@ -39,8 +39,10 @@ OUTPUT · Stok terurut</div></div>
 </aside></section>
 <footer class="footer">Dibuat sebagai media pembelajaran interaktif · HTML, CSS, JavaScript · Open source</footer>
 </main>
+<script src="./data.js"></script>
 <script>
-const products=[{code:"P-101",name:"Laptop",stock:18},{code:"P-102",name:"Monitor",stock:9},{code:"P-103",name:"Keyboard",stock:32},{code:"P-104",name:"Mouse",stock:14},{code:"P-105",name:"Printer",stock:6},{code:"P-106",name:"Webcam",stock:23}];
+const products=(window.INVENTORY_DATA||[]).map(p=>({...p}));
+if(!products.length){document.getElementById("arrayView").textContent="Data inventaris tidak berhasil dimuat. Pastikan data.js berada satu folder dengan index.html.";throw new Error("INVENTORY_DATA kosong atau data.js tidak termuat.");}
 let mode="merge",steps=[],index=0,timer=null;
 function mergeSteps(arr,lo=0,hi=arr.length-1,out=[]){if(lo>=hi)return;let mid=Math.floor((lo+hi)/2);out.push({kind:"divide",lo,mid,hi,a:arr.slice(),title:"Divide: membagi rentang data",text:"Rentang indeks "+lo+" sampai "+hi+" dibagi menjadi dua bagian: "+lo+"–"+mid+" dan "+(mid+1)+"–"+hi+"."});mergeSteps(arr,lo,mid,out);mergeSteps(arr,mid+1,hi,out);let left=arr.slice(lo,mid+1),right=arr.slice(mid+1,hi+1),merged=[],i=0,j=0;while(i<left.length&&j<right.length){if(left[i].stock<=right[j].stock)merged.push(left[i++]);else merged.push(right[j++]);}while(i<left.length)merged.push(left[i++]);while(j<right.length)merged.push(right[j++]);let nextArr=arr.slice();merged.forEach((v,k)=>nextArr[lo+k]=v);arr.splice(0,arr.length,...nextArr);out.push({kind:"merge",lo,mid,hi,a:arr.slice(),title:"Combine: menggabungkan hasil",text:"Dua bagian digabungkan berdasarkan stok terkecil ke terbesar. Rentang "+lo+"–"+hi+" kini terurut."});}return out;}
 function buildMerge(){let a=products.map(p=>({...p}));steps=[{kind:"start",a:a.slice(),title:"Input: data stok awal",text:"Gudang memiliki enam produk dengan jumlah stok yang belum terurut. Merge Sort akan mengurutkan stok dari paling sedikit ke paling banyak."}];mergeSteps(a,0,a.length-1,steps);steps.push({kind:"done",a:a.slice(),title:"Output: stok berhasil diurutkan",text:"Pengurutan selesai. Petugas dapat melihat produk dengan stok terendah lebih dahulu untuk membantu menentukan prioritas restok."});index=0;render();}
