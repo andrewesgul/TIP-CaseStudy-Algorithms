@@ -37,10 +37,11 @@ Petugas gudang perlu:
 
 ## Menjalankan aplikasi
 
-Aplikasi dibuat menggunakan HTML, CSS, dan JavaScript murni tanpa dependensi eksternal.
+Aplikasi dibuat menggunakan HTML, CSS, dan JavaScript murni tanpa dependensi eksternal. Dataset dipisahkan ke dalam `data.js` sebagai sumber data yang dibaca aplikasi, serta tersedia dalam format CSV di `data/inventory.csv` untuk diperiksa atau diedit.
 
-1. Buka file `index.html` di browser modern.
-2. Atau clone repository:
+1. Pastikan `index.html` dan `data.js` berada dalam satu folder, serta folder `data/` berisi `inventory.csv`.
+2. Buka file `index.html` di browser modern. Jangan memindahkan `data.js` terpisah dari `index.html`.
+3. Atau clone repository:
 
 ```bash
 git clone https://github.com/andrewesgul/TIP-CaseStudy-Algorithms.git
@@ -66,6 +67,9 @@ https://andrewesgul.github.io/TIP-CaseStudy-Algorithms/
 ```
 TIP-CaseStudy-Algorithms/
 ├── index.html
+├── data.js
+├── data/
+│   └── inventory.csv
 └── README.md
 ```
 
